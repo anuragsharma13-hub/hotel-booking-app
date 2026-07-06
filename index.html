@@ -8,61 +8,64 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-gray-50 font-sans text-gray-900">
+<body class="bg-black font-sans text-neutral-100">
 
-    <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <nav class="bg-zinc-950/90 backdrop-blur-md shadow-2xl sticky top-0 z-50 border-b border-neutral-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="#" class="text-2xl font-bold text-indigo-600 flex items-center gap-2">
-                <i class="fa-solid fa-hotel"></i> StayFinder
+            <a href="#" class="text-2xl font-black text-white flex items-center gap-2 tracking-tight">
+                <i class="fa-solid fa-hotel text-indigo-500"></i> StayFinder
             </a>
             <div class="flex items-center gap-4">
-                <span class="text-sm text-gray-500 hidden sm:inline">Premium Stays</span>
-                <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Sign In</button>
+                <span class="text-xs uppercase font-bold tracking-widest text-neutral-500 hidden sm:inline">Luxury Edition</span>
+                <button class="bg-neutral-100 hover:bg-neutral-200 text-black px-5 py-2 rounded-lg text-sm font-bold transition-all duration-200">Sign In</button>
             </div>
         </div>
     </nav>
 
-    <header class="bg-indigo-900 text-white py-12 px-4 text-center">
-        <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Find Your Next Stay</h1>
-        <p class="text-indigo-200 mb-8 max-w-xl mx-auto">Discover luxury hotels and cozy getaways at unmatched prices.</p>
+    <header class="relative overflow-hidden bg-black py-20 px-4 text-center border-b border-neutral-900">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-indigo-600/5 blur-[140px] rounded-full pointer-events-none"></div>
         
-        <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-4 text-gray-800 flex flex-col md:flex-row gap-3">
+        <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tighter text-white">
+            FIND YOUR NEXT STAY
+        </h1>
+        <p class="text-neutral-400 mb-10 max-w-xl mx-auto text-sm uppercase tracking-widest font-semibold">Exquisite hotels. Uncompromising value.</p>
+        
+        <div class="max-w-3xl mx-auto bg-zinc-950 rounded-xl shadow-2xl p-4 text-neutral-100 flex flex-col md:flex-row gap-3 border border-neutral-800">
             <div class="flex-1 min-w-[200px] relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3.5 text-gray-400"></i>
-                <input id="searchInput" type="text" placeholder="Search by hotel name or location..." class="w-full pl-10 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-neutral-500"></i>
+                <input id="searchInput" type="text" placeholder="Search destinations..." class="w-full pl-11 pr-3 py-2.5 bg-black border border-neutral-800 rounded-lg text-white placeholder-neutral-600 focus:outline-none focus:border-neutral-700 focus:ring-1 focus:ring-neutral-700 transition-all text-sm">
             </div>
-            <div class="w-full md:w-48">
-                <select id="priceFilter" class="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <option value="">Sort by Price</option>
-                    <option value="low">Price: Low to High</option>
-                    <option value="high">Price: High to Low</option>
+            <div class="w-full md:w-52">
+                <select id="priceFilter" class="w-full px-4 py-2.5 bg-black border border-neutral-800 rounded-lg text-white focus:outline-none focus:border-neutral-700 focus:ring-1 focus:ring-neutral-700 transition-all text-sm">
+                    <option value="" class="bg-black">Sort by Price</option>
+                    <option value="low" class="bg-black">Lowest First</option>
+                    <option value="high" class="bg-black">Highest First</option>
                 </select>
             </div>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div id="loadingState" class="flex flex-col items-center justify-center py-20">
-            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
-            <p class="mt-4 text-gray-500 font-medium">Fetching best options from API...</p>
+            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-white"></div>
+            <p class="mt-4 text-neutral-500 text-xs uppercase tracking-widest font-bold">Loading Inventory</p>
         </div>
 
-        <div id="errorState" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-center my-10" role="alert">
-            <p class="font-bold">Connection Failed</p>
-            <p class="text-sm">Could not retrieve live data. Please check your internet or retry.</p>
+        <div id="errorState" class="hidden border border-neutral-800 bg-neutral-950 text-neutral-200 px-6 py-4 rounded-lg text-center my-10 max-w-md mx-auto" role="alert">
+            <p class="font-bold text-sm tracking-wide uppercase">Connection Interrupted</p>
+            <p class="text-xs text-neutral-500 mt-1">Unable to sync payload from system server.</p>
         </div>
 
-        <div id="hotelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 hidden">
-            </div>
+        <div id="hotelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 hidden"></div>
 
         <div id="emptyState" class="hidden text-center py-20">
-            <i class="fa-solid fa-hotel text-4xl text-gray-300 mb-3"></i>
-            <p class="text-gray-500 text-lg font-medium">No results matches your criteria.</p>
+            <i class="fa-solid fa-hotel text-4xl text-neutral-800 mb-4"></i>
+            <p class="text-neutral-500 text-sm font-semibold tracking-wide uppercase">No matches located.</p>
         </div>
     </main>
 
-    <footer class="bg-gray-100 border-t border-gray-200 py-6 text-center text-sm text-gray-500">
-        &copy; 2026 StayFinder Assignment Project. Built with clean UI/UX standards.
+    <footer class="bg-zinc-950 border-t border-neutral-900 py-8 text-center text-xs text-neutral-600 uppercase tracking-widest font-bold">
+        &copy; 2026 StayFinder Hub. All architectural rights reserved.
     </footer>
 
     <script src="js/api.js"></script>

@@ -1,52 +1,52 @@
 html {
     scroll-behavior: smooth;
+    background-color: #000000;
 }
 
 ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1f5f9; 
+    background: #000000; 
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #c7d2fe; 
-    border-radius: 10px;
+    background: #1c1c1e; 
+    border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #818cf8; 
+    background: #2c2c2e; 
 }
 
 .hotel-card {
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
+    background-color: #09090b !important;
+    border: 1px solid #18181b;
 }
 
 .hotel-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.04);
+    transform: translateY(-5px);
+    border-color: #27272a;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9);
 }
 
 .card-img-container img {
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: grayscale(15%);
 }
 
 .hotel-card:hover .card-img-container img {
-    transform: scale(1.06);
+    transform: scale(1.05);
+    filter: grayscale(0%);
 }
 
 .glass-badge {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-nav {
-    border-bottom: 3px solid transparent;
-    background-image: linear-gradient(white, white), linear-gradient(to right, #4f46e5, #818cf8);
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff !important;
 }

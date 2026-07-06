@@ -1,4 +1,3 @@
-
 const hotelGrid = document.getElementById('hotelGrid');
 const loadingState = document.getElementById('loadingState');
 const errorState = document.getElementById('errorState');
@@ -6,33 +5,23 @@ const emptyState = document.getElementById('emptyState');
 const searchInput = document.getElementById('searchInput');
 const priceFilter = document.getElementById('priceFilter');
 
-let allHotels = []; // Local dataset store
-
+let allHotels = [];
 
 document.addEventListener('DOMContentLoaded', initializeApp);
 
 async function initializeApp() {
     try {
-       
         allHotels = await fetchHotels();
-        
-        
         loadingState.classList.add('hidden');
         hotelGrid.classList.remove('hidden');
-        
-       
         renderHotels(allHotels);
-        
-       
         searchInput.addEventListener('input', handleFilterChange);
         priceFilter.addEventListener('change', handleFilterChange);
-        
     } catch (error) {
         loadingState.classList.add('hidden');
         errorState.classList.remove('hidden');
     }
 }
-
 
 function renderHotels(hotelsList) {
     hotelGrid.innerHTML = '';
@@ -44,7 +33,6 @@ function renderHotels(hotelsList) {
     emptyState.classList.add('hidden');
 
     hotelsList.forEach(hotel => {
-        // Exact schema keys verified from API target payload payload
         const name = hotel.name || 'Premium Hideaway';
         const price = hotel.price ? parseFloat(hotel.price).toLocaleString('en-IN') : 'N/A';
         const image = hotel.thumbnail || 'https://images.unsplash.com/photo-1566073771259-6a8506099945';
@@ -53,30 +41,28 @@ function renderHotels(hotelsList) {
         const description = hotel.description || 'Enjoy premium modern infrastructure and personalized guest amenities.';
 
         const cardHTML = `
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col transform hover:-translate-y-1">
-                <div class="relative h-48 w-full bg-gray-100">
+            <div class="hotel-card rounded-xl overflow-hidden flex flex-col">
+                <div class="card-img-container relative h-52 w-full overflow-hidden bg-neutral-900">
                     <img src="${image}" alt="${name}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945'">
-                    <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs px-2 py-1 rounded-md text-xs font-bold text-gray-800 shadow-xs flex items-center gap-1">
+                    <span class="glass-badge absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-bold shadow-md flex items-center gap-1">
                         <i class="fa-solid fa-star text-amber-500"></i> ${rating}
                     </span>
                 </div>
-                
-                <div class="p-5 flex-1 flex flex-col justify-between">
+                <div class="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                        <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider mb-1 flex items-center gap-1">
-                            <i class="fa-solid fa-location-dot"></i> ${location}
+                        <p class="text-xs font-semibold text-neutral-500 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-indigo-500"></i> ${location}
                         </p>
-                        <h3 class="text-lg font-bold text-gray-900 line-clamp-1">${name}</h3>
-                        <p class="text-sm text-gray-500 mt-2 line-clamp-2">${description}</p>
+                        <h3 class="text-lg font-bold text-neutral-100 tracking-tight line-clamp-1">${name}</h3>
+                        <p class="text-xs text-neutral-500 mt-2 line-clamp-2 leading-relaxed">${description}</p>
                     </div>
-                    
-                    <div class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <div class="mt-6 pt-4 border-t border-neutral-900 flex items-center justify-between">
                         <div>
-                            <span class="text-xl font-extrabold text-gray-950">₹${price}</span>
-                            <span class="text-xs text-gray-500">/ night</span>
+                            <span class="text-xl font-black text-white">₹${price}</span>
+                            <span class="text-[10px] font-bold text-neutral-600 uppercase tracking-wider"> / night</span>
                         </div>
-                        <button onclick="simulateBooking('${name}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors shadow-xs">
-                            Book Now
+                        <button onclick="simulateBooking('${name}')" class="bg-white hover:bg-neutral-200 text-black px-4 py-2 rounded-md text-xs font-bold transition-all duration-200 active:scale-95 shadow-sm">
+                            Book Space
                         </button>
                     </div>
                 </div>
@@ -85,7 +71,6 @@ function renderHotels(hotelsList) {
         hotelGrid.insertAdjacentHTML('beforeend', cardHTML);
     });
 }
-
 
 function handleFilterChange() {
     const searchTerm = searchInput.value.toLowerCase().trim();
@@ -105,7 +90,6 @@ function handleFilterChange() {
 
     renderHotels(filteredResult);
 }
-
 
 function simulateBooking(hotelName) {
     alert(`🎉 Success!\nYour booking confirmation flow for "${hotelName}" was triggered successfully.`);
